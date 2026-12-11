@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NovaCell: celulares, tecnología y accesorios para tu día a día.">
+  <title>NovaCell | Tecnología a tu alcance</title>
+  <style>
+    :root {
+      --bg: #07111f;
+      --panel: #101e31;
+      --panel-2: #14263d;
+      --text: #f4f7fb;
+      --muted: #a9b7c9;
+      --blue: #39a9ff;
+      --cyan: #63e2ed;
+      --line: rgba(255,255,255,.1);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(7,17,31,.88); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .logo { font-size: 1.45rem; font-weight: 850; letter-spacing: -.8px; }
+    .logo span { color: var(--blue); }
+    .nav-links { display: flex; gap: 28px; color: var(--muted); font-size: .94rem; }
+    .nav-links a:hover { color: white; }
+    .nav-cta, .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 0; border-radius: 999px; padding: 12px 20px;
+      background: linear-gradient(110deg, var(--blue), var(--cyan));
+      color: #061321; font-weight: 800; cursor: pointer;
+      transition: transform .2s, filter .2s;
+    }
+    .nav-cta:hover, .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .hero { padding: 82px 0 74px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 42px; }
+    .eyebrow { color: var(--cyan); text-transform: uppercase; letter-spacing: 2px; font-size: .76rem; font-weight: 800; }
+    h1 { margin: 15px 0 18px; font-size: clamp(2.8rem, 6vw, 5rem); line-height: .99; letter-spacing: -3px; }
+    h1 span { color: var(--blue); }
+    .hero p { max-width: 510px; color: var(--muted); font-size: 1.08rem; margin-bottom: 28px; }
+    .hero-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .text-link { color: #d7e8f8; font-weight: 700; }
+    .hero-art {
+      min-height: 390px; position: relative; display: grid; place-items: center;
+      border: 1px solid var(--line); border-radius: 32px;
+      background: radial-gradient(circle at 50% 40%, #1b5a86 0, #102944 36%, #0b192b 72%);
+      overflow: hidden;
+    }
+    .hero-art::before, .hero-art::after {
+      content: ""; position: absolute; border: 1px solid rgba(99,226,237,.2); border-radius: 50%;
+      width: 330px; height: 330px;
+    }
+    .hero-art::after { width: 430px; height: 430px; }
+    .hero-phone {
+      width: 178px; height: 330px; padding: 8px; border-radius: 30px;
+      background: linear-gradient(135deg, #dce8f3, #52677d 35%, #111a28 70%);
+      box-shadow: 0 30px 80px rgba(0,0,0,.55); transform: rotate(-10deg); z-index: 1;
+    }
+    .phone-screen {
+      height: 100%; border-radius: 23px; overflow: hidden; position: relative;
+      background: radial-gradient(circle at 70% 25%, #a6f2f0, transparent 24%), linear-gradient(145deg,#143c76,#091426 60%,#37b8d4);
+    }
+    .phone-screen::before {
+      content: ""; position: absolute; width: 95px; height: 210px; border-radius: 50%;
+      background: linear-gradient(140deg, rgba(255,255,255,.55), rgba(50,190,220,.05));
+      transform: rotate(35deg); left: 35px; top: 65px; filter: blur(2px);
+    }
+    .phone-screen::after { content: ""; position: absolute; width: 48px; height: 8px; border-radius: 10px; background: #050b13; top: 9px; left: calc(50% - 24px); }
+    .floating-tag {
+      position: absolute; z-index: 2; padding: 12px 16px; border: 1px solid var(--line);
+      border-radius: 14px; background: rgba(8,20,35,.82); backdrop-filter: blur(10px);
+      color: #eaf7ff; font-size: .88rem; box-shadow: 0 12px 30px rgba(0,0,0,.2);
+    }
+    .tag-one { top: 58px; left: 28px; }
+    .tag-two { bottom: 54px; right: 24px; }
+    section { padding: 64px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 26px; }
+    .section-head h2 { margin: 6px 0 0; font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -1px; }
+    .section-head p { margin: 0; color: var(--muted); max-width: 390px; }
+    .categories { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .category {
+      padding: 22px; background: var(--panel); border: 1px solid var(--line);
+      border-radius: 17px; text-align: center; font-weight: 750; transition: .2s;
+    }
+    .category:hover { transform: translateY(-4px); border-color: rgba(57,169,255,.55); background: var(--panel-2); }
+    .category-icon { display: block; font-size: 1.8rem; margin-bottom: 8px; }
+    .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .product {
+      background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 16px; transition: transform .2s, border-color .2s;
+    }
+    .product:hover { transform: translateY(-5px); border-color: rgba(57,169,255,.5); }
+    .product-image {
+      height: 205px; display: grid; place-items: center; border-radius: 14px;
+      background: radial-gradient(circle at 50% 40%, #24496b, #102039 70%);
+      overflow: hidden; margin-bottom: 16px;
+    }
+    .mini-phone {
+      width: 88px; height: 164px; border-radius: 19px; border: 5px solid #aebdca;
+      background: linear-gradient(145deg,#6ee7ef,#2255a0 55%,#0a1830);
+      box-shadow: 0 16px 35px rgba(0,0,0,.4); position: relative; transform: rotate(-7deg);
+    }
+    .mini-phone::before { content: ""; position: absolute; top: 5px; left: 25px; width: 28px; height: 5px; background: #17202d; border-radius: 8px; }
+    .mini-phone.gold { background: linear-gradient(145deg,#f3d6a0,#a16b35 55%,#281b18); }
+    .mini-phone.purple { background: linear-gradient(145deg,#d2b7ff,#684db4 55%,#17132d); }
+    .product h3 { margin: 0 0 5px; font-size: 1.08rem; }
+    .product small { color: var(--muted); }
+    .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; }
+    .price { font-weight: 850; font-size: 1.08rem; }
+    .add-btn { border: 1px solid rgba(99,226,237,.45); color: var(--cyan); background: transparent; border-radius: 999px; padding: 8px 13px; cursor: pointer; }
+    .add-btn:hover { background: rgba(99,226,237,.1); }
+    .promo {
+      display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px;
+      padding: 34px; border-radius: 25px; border: 1px solid rgba(99,226,237,.22);
+      background: linear-gradient(115deg,#123d61,#10233a 65%,#173b54);
+    }
+    .promo h2 { font-size: clamp(1.7rem,4vw,2.5rem); margin: 7px 0; }
+    .promo p { color: #c0d0df; margin: 0; }
+    .contact-card { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 25px; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; }
+    .contact-card p { color: var(--muted); margin: 5px 0 0; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); font-size: .9rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    .toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translate(-50%, 20px);
+      background: #eaf7ff; color: #07111f; padding: 12px 18px; border-radius: 999px;
+      font-weight: 750; opacity: 0; pointer-events: none; transition: .25s; z-index: 20;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    @media (max-width: 760px) {
+      .nav { min-height: 68px; }
+      .nav-links { display: none; }
+      .hero { padding: 55px 0 40px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      .hero-art { min-height: 330px; }
+      .hero-phone { transform: scale(.88) rotate(-10deg); }
+      section { padding: 46px 0; }
+      .categories { grid-template-columns: repeat(2, 1fr); }
+      .products { grid-template-columns: 1fr; }
+      .product { display: grid; grid-template-columns: 115px 1fr; gap: 0 14px; }
+      .product-image { height: 145px; grid-row: span 3; margin: 0; }
+      .mini-phone { transform: scale(.78) rotate(-7deg); }
+      .product-bottom { align-self: end; }
+      .section-head { align-items: start; flex-direction: column; }
+      .promo { grid-template-columns: 1fr; padding: 25px; }
+      .contact-card { align-items: flex-start; flex-direction: column; }
+      h1 { letter-spacing: -2px; }
+    }
+    @media (max-width: 380px) {
+      .container { width: min(100% - 28px, 1120px); }
+      .nav-cta { padding: 10px 14px; font-size: .85rem; }
+      .product { grid-template-columns: 95px 1fr; }
+      .product-image { height: 135px; }
+    }
+
+    .cart-trigger { position:relative; display:inline-flex; align-items:center; gap:9px; border:1px solid rgba(99,226,237,.35); color:#eaf7ff; background:#10263d; border-radius:999px; padding:10px 15px; cursor:pointer; font-weight:800; }
+    .cart-count { display:grid; place-items:center; min-width:22px; height:22px; padding:0 5px; border-radius:50px; background:#39a9ff; color:#061321; font-size:.78rem; }
+    .product-image { height:220px; padding:12px; background:linear-gradient(145deg,#172c43,#0a1524); }
+    .product-image img { width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 16px 18px rgba(0,0,0,.42)); transition:transform .25s; }
+    .product:hover .product-image img { transform:scale(1.06); }
+    .discount { display:inline-flex; align-items:center; gap:5px; padding:5px 9px; border-radius:8px; background:#ff4d5e; color:white; font-size:.76rem; font-weight:900; }
+    .old-price { color:#8293a8; text-decoration:line-through; font-size:.86rem; margin-right:7px; }
+    .price-line { display:flex; flex-wrap:wrap; align-items:baseline; gap:3px; }
+    .product-bottom { align-items:flex-end; flex-wrap:wrap; }
+    .product-actions { display:flex; gap:8px; width:100%; margin-top:12px; }
+    .buy-btn,.cart-btn { flex:1; border:0; border-radius:10px; padding:10px 8px; font-weight:850; cursor:pointer; transition:.2s; }
+    .buy-btn { background:#20c878; color:#062516; }
+    .cart-btn { background:#278be8; color:white; }
+    .buy-btn:hover,.cart-btn:hover { transform:translateY(-2px); filter:brightness(1.08); }
+    .product-info { min-width:0; }
+    .product-meta { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:8px 0; }
+    .stock { color:#70dca7; font-size:.78rem; }
+    .cart-panel { position:fixed; inset:0; z-index:40; display:none; background:rgba(0,0,0,.65); padding:18px; justify-content:flex-end; }
+    .cart-panel.open { display:flex; }
+    .cart-box { width:min(430px,100%); height:100%; overflow:auto; background:#101e31; border:1px solid var(--line); border-radius:20px; padding:22px; box-shadow:0 20px 70px #0009; }
+    .cart-head { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    .cart-close { border:0; background:#20364e; color:white; border-radius:50%; width:36px; height:36px; cursor:pointer; font-size:1.2rem; }
+    .cart-item { display:grid; grid-template-columns:1fr auto; gap:8px; padding:15px 0; border-bottom:1px solid var(--line); }
+    .cart-item small { color:var(--muted); }
+    .cart-total { display:flex; justify-content:space-between; font-size:1.15rem; font-weight:900; margin:22px 0; }
+    .empty-cart { color:var(--muted); padding:35px 0; text-align:center; }
+    @media (max-width:760px) {
+      .nav { flex-wrap:wrap; padding:10px 0; }
+      .nav-cta { display:none; }
+      .product { display:block; }
+      .product-image { height:190px; margin-bottom:14px; }
+      .product-bottom { display:block; }
+      .product-actions { display:flex; }
+    }
+
+
+    /* Ajustes de catálogo: tres celulares por fila en pantallas grandes */
+    .products {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch;
+    }
+
+    /* Animaciones suaves para las tarjetas y las fotografías */
+    .product {
+      animation: cardAppear .55s ease both;
+      will-change: transform;
+    }
+    .product:nth-child(3n + 2) { animation-delay: .08s; }
+    .product:nth-child(3n + 3) { animation-delay: .16s; }
+
+    @keyframes cardAppear {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .product-image img {
+      transition: transform .35s ease, filter .35s ease;
+    }
+    .product:hover .product-image img {
+      transform: scale(1.09) translateY(-3px);
+      filter: drop-shadow(0 20px 22px rgba(57,169,255,.22));
+    }
+    .product:hover {
+      box-shadow: 0 15px 35px rgba(0,0,0,.22);
+    }
+
+    @media (max-width: 1000px) {
+      .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .product { display: block; }
+      .product-image { height: 175px; margin-bottom: 14px; }
+      .product-bottom { display: block; }
+      .product-actions { display: flex; }
+      .product-actions button { font-size: .78rem; padding: 9px 5px; }
+    }
+    @media (max-width: 430px) {
+      .products { grid-template-columns: 1fr; }
+      .product-image { height: 210px; }
+      .product-actions button { font-size: .88rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .product { animation: none; }
+      .product, .product-image img { transition: none; }
+    }
+
+
+    .trust-strip {
+      display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px;
+      margin: 0 0 28px;
+    }
+    .trust-item {
+      display:flex; align-items:center; gap:12px; padding:17px;
+      border:1px solid var(--line); border-radius:16px; background:var(--panel);
+    }
+    .trust-button {
+      width:100%; color:inherit; text-align:left; font:inherit; cursor:pointer;
+      transition:transform .2s,border-color .2s,background .2s;
+    }
+    .trust-button:hover { transform:translateY(-3px); border-color:rgba(57,169,255,.6); background:var(--panel-2); }
+    .trust-button:focus-visible { outline:3px solid var(--cyan); outline-offset:3px; }
+    .detail-gallery-caption { color:var(--muted); font-size:.78rem; text-align:center; margin:8px 0 0; }
+    .detail-thumb { position:relative; }
+    .detail-thumb span { display:block; color:#dce8f4; font-size:.68rem; margin-top:2px; }
+    .detail-thumb img { height:calc(100% - 17px); }
+    .detail-main-image img { transition:transform .25s ease,filter .25s ease; }
+    .detail-main-image.view-side img { transform:perspective(700px) rotateY(-22deg) rotateZ(-3deg) scale(.9); }
+    .detail-main-image.view-detail img { transform:scale(1.42) translateY(-2%); }
+    .trust-icon { font-size:1.65rem; }
+    .trust-item strong { display:block; font-size:.94rem; }.trust-item small { display:block; color:var(--muted); font-size:.78rem; }
+    .product { cursor:pointer; }
+    .product button { cursor:pointer; }
+    .detail-overlay {
+      position:fixed; inset:0; z-index:60; display:none; align-items:center;
+      justify-content:center; padding:18px; background:rgba(0,0,0,.78);
+      backdrop-filter:blur(8px);
+    }
+    .detail-overlay.open { display:flex; }
+    .detail-dialog {
+      width:min(920px,100%); max-height:92vh; overflow:auto; position:relative;
+      background:#101e31; border:1px solid var(--line); border-radius:24px;
+      padding:25px; box-shadow:0 25px 90px #000b;
+    }
+    .detail-close {
+      position:absolute; top:15px; right:15px; z-index:2; width:40px; height:40px;
+      border:0; border-radius:50%; background:#20364e; color:white; font-size:1.4rem;
+      cursor:pointer;
+    }
+    .detail-grid { display:grid; grid-template-columns:1fr 1fr; gap:28px; align-items:start; }
+    .detail-main-image {
+      height:390px; display:grid; place-items:center; padding:18px;
+      border-radius:18px; background:linear-gradient(145deg,#172c43,#0a1524);
+    }
+    .detail-main-image img { max-width:100%; max-height:100%; object-fit:contain; filter:drop-shadow(0 18px 22px #0008); }
+    .detail-thumbs { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:10px; }
+    .detail-thumb {
+      height:105px; border:1px solid var(--line); border-radius:12px;
+      background:#172c43; padding:7px; cursor:pointer; overflow:hidden;
+    }
+    .detail-thumb.active { border:2px solid var(--cyan); }
+    .detail-thumb img { width:100%; height:100%; object-fit:contain; }
+    .detail-copy { padding:8px 0; }
+    .detail-copy h2 { font-size:clamp(1.7rem,4vw,2.35rem); line-height:1.1; margin:12px 0; }
+    .detail-description { color:#c0cede; line-height:1.75; }
+    .detail-specs { margin:18px 0; padding:0; list-style:none; }
+    .detail-specs li { padding:9px 0; border-bottom:1px solid var(--line); color:#dce8f4; }
+    .detail-specs li::before { content:"✓"; color:var(--cyan); font-weight:900; margin-right:9px; }
+    .detail-price { font-size:1.55rem; font-weight:900; margin:16px 0; }
+    .detail-actions { display:flex; gap:10px; flex-wrap:wrap; }
+    .detail-actions button { flex:1; min-width:140px; }
+    .policy-note { color:var(--muted); font-size:.78rem; line-height:1.5; margin-top:14px; }
+    @media(max-width:760px) {
+      .trust-strip { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .detail-dialog { padding:18px; }
+      .detail-grid { grid-template-columns:1fr; gap:18px; }
+      .detail-main-image { height:280px; }
+      .detail-thumb { height:82px; }
+    }
+    @media(max-width:390px) {
+      .trust-strip { grid-template-columns:1fr; }
+    }
+
+
+    .trust-button { width:100%; text-align:left; color:inherit; font:inherit; cursor:pointer; }
+    .trust-button:hover { border-color:rgba(57,169,255,.55); background:var(--panel-2); }
+    .returns-page { min-height:100vh; background:var(--bg); color:var(--text); line-height:1.65; }
+    .returns-page[hidden] { display:none !important; }
+    .rp-container { width:min(980px,calc(100% - 36px)); margin:auto; }
+    .rp-header { border-bottom:1px solid var(--line); background:#091727; }
+    .rp-nav { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .rp-logo { font-size:1.4rem; font-weight:900; letter-spacing:-.7px; color:var(--text); text-decoration:none; }
+    .rp-logo span { color:var(--blue); }
+    .rp-back { padding:10px 17px; border:1px solid rgba(99,226,237,.4); border-radius:999px; color:var(--cyan); background:transparent; font-weight:800; cursor:pointer; }
+    .rp-main { padding:55px 0 75px; }
+    .rp-hero { padding:32px; border:1px solid rgba(99,226,237,.2); border-radius:25px; background:linear-gradient(120deg,#123d61,#10233a 65%,#173b54); }
+    .rp-eyebrow { color:var(--cyan); font-size:.78rem; font-weight:900; letter-spacing:2px; text-transform:uppercase; }
+    .rp-hero h1 { font-size:clamp(2.1rem,6vw,3.5rem); line-height:1.08; letter-spacing:-1.5px; margin:10px 0 15px; }
+    .rp-hero p { color:#d0deeb; max-width:720px; margin:0; }
+    .rp-notice { margin-top:22px; padding:16px 18px; border-radius:14px; background:rgba(255,255,255,.07); border:1px solid var(--line); color:#e4eef8; font-size:.92rem; }
+    .rp-section { margin-top:34px; padding:0; }
+    .rp-section-title { font-size:1.55rem; margin:0 0 14px; color:var(--text); }
+    .rp-steps { counter-reset:rpstep; display:grid; gap:14px; }
+    .rp-step { position:relative; padding:18px 18px 18px 66px; background:var(--panel); border:1px solid var(--line); border-radius:16px; }
+    .rp-step:before { counter-increment:rpstep; content:counter(rpstep); position:absolute; left:18px; top:18px; width:32px; height:32px; display:grid; place-items:center; border-radius:50%; background:linear-gradient(120deg,var(--blue),var(--cyan)); color:#061321; font-weight:900; }
+    .rp-step h3 { margin:0 0 5px; font-size:1.03rem; }
+    .rp-step p,.rp-card p,.rp-card li { color:#c4d2e1; }
+    .rp-step p { margin:0; }
+    .rp-columns { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:34px; }
+    .rp-card { background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:24px; margin-top:16px; }
+    .rp-card p { margin:10px 0; }
+    .rp-card ul { padding-left:22px; }
+    .rp-card li { margin:8px 0; }
+    .rp-tag { display:inline-block; padding:5px 10px; border-radius:8px; background:rgba(57,169,255,.13); color:#8fd0ff; font-size:.8rem; font-weight:800; margin-bottom:8px; }
+    .rp-warning { border-color:rgba(255,190,80,.3); background:rgba(255,190,80,.06); }
+    .rp-contact { display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    .rp-whatsapp { display:inline-flex; align-items:center; justify-content:center; background:#20c878; color:#062516; padding:12px 19px; border-radius:999px; font-weight:900; text-decoration:none; }
+    .rp-muted { color:var(--muted); font-size:.88rem; }
+    .rp-muted a { color:var(--cyan); text-decoration:underline; }
+    .rp-footer { border-top:1px solid var(--line); padding:24px 0; color:var(--muted); font-size:.85rem; }
+    @media(max-width:650px) { .rp-nav { min-height:68px; } .rp-hero { padding:24px; } .rp-card { padding:19px; } .rp-columns { grid-template-columns:1fr; } .rp-contact { align-items:flex-start; flex-direction:column; } }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#inicio">NOVA<span>CELL</span></a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#categorias">Categorías</a>
+        <a href="#productos">Celulares</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a class="nav-cta" href="#productos">Ver productos</a>
+      <button class="cart-trigger" id="openCart" type="button">🛒 Carrito <span class="cart-count" id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <div id="storeView">
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Tecnología a tu alcance</div>
+          <h1>Tu próximo celular <span>está aquí.</span></h1>
+          <p>Descubre celulares y accesorios que combinan tecnología, potencia y estilo. Encuentra el equipo ideal para acompañarte todos los días.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#productos">Explorar celulares</a>
+            <a class="text-link" href="#categorias">Conocer categorías →</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Ilustración decorativa de un teléfono inteligente">
+          <div class="floating-tag tag-one">✦ Tecnología para ti</div>
+          <div class="hero-phone"><div class="phone-screen"></div></div>
+          <div class="floating-tag tag-two">Nuevos modelos disponibles</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="categorias">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow">Encuentra tu favorito</div><h2>Explora por categoría</h2></div>
+          <p>Tenemos opciones para diferentes gustos y necesidades.</p>
+        </div>
+        <div class="categories">
+          <a class="category" href="#productos"><span class="category-icon">📱</span>Samsung</a>
+          <a class="category" href="#productos"><span class="category-icon">🍎</span>iPhone</a>
+          <a class="category" href="#productos"><span class="category-icon">⚡</span>Xiaomi</a>
+          <a class="category" href="#productos"><span class="category-icon">📲</span>Motorola</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="productos">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow">Selección NovaCell</div><h2>Celulares en oferta</h2></div>
+          <p>Explora 12 modelos con fotografías correspondientes a cada equipo y descuentos de demostración.</p>
+        </div>
+
+        <div class="trust-strip" aria-label="Información de compra">
+          <div class="trust-item"><span class="trust-icon">✓</span><div><strong>Celulares originales</strong><small>Equipos nuevos y auténticos</small></div></div>
+          <div class="trust-item"><span class="trust-icon">🛡️</span><div><strong>Garantía</strong><small>Respaldo según condiciones del equipo</small></div></div>
+          <button class="trust-item trust-button" id="openReturns" type="button" aria-label="Abrir política y proceso de devoluciones"><span class="trust-icon">↩️</span><div><strong>Devoluciones</strong><small>Ver pasos y condiciones para devolver</small></div></button>
+          <div class="trust-item"><span class="trust-icon">💬</span><div><strong>Atención por WhatsApp</strong><small>Te acompañamos con tu pedido</small></div></div>
+        </div>
+
+        <div class="products">
+
+          <article class="product" data-name="Apple iPhone 16" data-price="2899000">
+            <div class="product-image">
+              <img src="https://cdn.tmobile.com/content/dam/t-mobile/en-p/cell-phones/apple/Apple-iPhone-16/Black/Apple-iPhone-16-Black-thumbnail.png" alt="Fotografía del Apple iPhone 16" loading="lazy"
+                   onerror="this.onerror=null;this.src='https://placehold.co/500x500/102039/f4f7fb?text=Imagen+no+disponible';">
+            </div>
+            <div class="product-info">
+              <div class="product-meta">
+                <span class="discount">-12%</span>
+                <span class="stock">● Disponible</span>
+              </div>
+              <h3>Apple iPhone 16</h3>
+              <small>Apple · 128 GB · Cámara dual de 48 MP</small>
+              <div class="product-bottom">
+                <div>
+                  <div class="price-line"><span class="old-price">$3.299.000</span></div>
+                  <span class="price">$2.899.000</span>
+                </div>
+                <div class="product-actions">
+                  <button class="buy-btn" type="button" data-buy="Apple iPhone 16">Comprar</button>
+                  <button class="cart-btn" type="button" data-add="Apple iPhone 16">Agregar al carrito</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-name="Apple iPhone 16 Pro" data-price="4299000">
+            <div class="product-image">
+              <img src="https://cdn.tmobile.com/content/dam/t-mobile/en-p/cell-phones/apple/Apple-iPhone-16-Pro/Desert-Titanium/Apple-iPhone-16-Pro-Desert-Titanium-thumbnail.png" alt="Fotografía del Apple iPhone 16 Pro" loading="lazy"
+                   onerror="this.onerror=null;this.src='https://placehold.co/500x500/102039/f4f7fb?text=Imagen+no+disponible';">
+            </div>
+            <div class="product-info">
+              <div class="product-meta">
+                <span class="discount">-12%</span>
+                <span class="stock">● Disponible</span>
+              </div>
+              <h3>Apple iPhone 16 Pro</h3>
+              <small>Apple · 128 GB · Sistema de cámaras Pro</small>
+              <div class="product-bottom">
+                <div>
+                  <div class="price-line"><span class="old-price">$4.899.000</span></div>
+                  <span class="price">$4.299.000</span>
+                </div>
+                <div class="product-actions">
+                  <button class="buy-btn" type="button" data-buy="Apple iPhone 16 Pro">Comprar</button>
+                  <button class="cart-btn" type="button" data-add="Apple iPhone 16 Pro">Agregar al carrito</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-name="Apple iPhone 16 Plus" data-price="3399000">
+            <div class="product-image">
+              <img src="https://cdn.tmobile.com/content/dam/t-mobile/en-p/cell-phones/apple/Apple-iPhone-16-Plus/Black/Apple-iPhone-16-Plus-Black-thumbnail.png" alt="Fotografía del Apple iPhone 16 Plus" loading="lazy"
+                   onerror="this.onerror=null;this.src='https://placehold.co/500x500/102039/f4f7fb?text=Imagen+no+disponible';">
+            </div>
+            <div class="product-info">
+              <div class="product-meta">
+                <span class="discount">-13%</span>
+                <span class="stock">● Disponible</span>
+              </div>
+              <h3>Apple iPhone 16 Plus</h3>
+              <small>Apple · 128 GB · Pantalla de 6,7 pulgadas</small>
+              <div class="product-bottom">
+                <div>
+                  <div class="price-line"><span class="old-price">$3.899.000</span></div>
+                  <span class="price">$3.399.000</span>
+                </div>
+                <div class="product-actions">
+                  <button class="buy-btn" type="button" data-buy="Apple iPhone 16 Plus">Comprar</button>
+                  <button class="cart-btn" type="button" data-add="Apple iPhone 16 Plus">Agregar al carrito</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-name="Samsung Galaxy S25" data-price="3699900">
+            <div class="product-image">
+              <img src="https://es.t-mobile.com/sdcdn/dtmobile/content/dam/t-mobile/en-p/cell-phones/samsung/Samsung-Galaxy-S25/Navy/Samsung-Galaxy-S25-Navy-thumbnail.png" alt="Fotografía del Samsung Galaxy S25" loading="lazy"
+                   onerror="this.onerror=null;this.src='https://placehold.co/500x500/102039/f4f7fb?text=Imagen+no+disponible';">
+            </div>
+            <div class="product-info">
+              <div class="product-meta">
+                <span class="discount">-14%</span>
+                <span class="stock">● Disponible</span>
+              </div>
+              <h3>Samsung Galaxy S25</h3>
+              <small>Samsung · 256 GB · 12 GB RAM · Galaxy AI</small>
+              <div class="product-bottom">
+                <div>
+                  <div class="price-line"><span class="old-price">$4.299.900</span></div>
+                  <span class="price">$3.699.900</span>
+                </div>
+                <div class="product-actions">
+                  <button class="buy-btn" type="button" data-buy="Samsung Galaxy S25">Comprar</button>
+                  <button class="cart-btn" type="button" data-add="Samsung Galaxy S25">Agregar al carrito</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-name="Samsung Galaxy S25+" data-price="4199900">
+            <div class="product-image">
+              <img src="https://cdn.tmobile.com/images/products/Samsung-Galaxy-S25-Plus-Navy/Samsung-Galaxy-S25-Plus-Navy.gif" alt="Fotografía del Samsung Galaxy S25+" loading="lazy"
+                   onerror="this.onerror=null;this.src='https://placehold.co/500x500/102039/f4f7fb?text=Imagen+no+disponible';">
+            </div>
+            <div class="product-info">
+              <div class="product-meta">
+                <span class="discount">-13%</span>
+                <span class="stock">● Disponible</span>
+              </div>
+              <h3>Samsung Galaxy S25+</h3>
+              <small>Samsung · 256 GB · Pantalla Dynamic AMOLED</small>
+              <div class="product-bottom">
+                <div>
+                  <div class="price-line"><span class="old-price">$4.799.900</span></div>
+                  <span class="price">$4.199.900</span>
+                </div>
+                <div class="product-actions">
+                  <button class="buy-btn" type="button" data-buy="Samsung Galaxy S25+">Comprar</button><button class="cart-btn" type="button" data-add="Samsung Galaxy S25+">Agregar al carrito</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-name="Samsung Galaxy S25 Ultra" data-price="4999900">
+            <div class="product-image">
+              <img src="https://es.t-mobile.com/sdcdn/dtmobile/content/dam/t-mobile/en-p/cell-phones/samsung/Samsung-Galaxy-S25-Ultra/Titanium-Silverblue/Samsung-Galaxy-S25-Ultra-Titanium-Silverblue-thumbnail.png" alt="Fotografía del Samsung Galaxy S25 Ultra" loading="lazy"
+                   onerror="this.onerror=null;this.src='https://placehold.co/500x500/102039/f4f7fb?text=Imagen+no+disponible';">
+            </div>
+            <div class="product-info">
+              <div class="product-meta">
+                <span class="discount">-14%</span>
+                <span class="stock">● Disponible</span>
+              </div>
+              <h3>Samsung Galaxy S25 Ultra</h3>
+              <small>Samsung · 256 GB · S Pen · Cámara avanzada</small>
+              <div class="product-bottom">
+                <div>
+                  <div class="price-line"><span class="old-price">$5.799.900</span></div>
+                  <span class="price">$4.999.900</span>
+                </div>
+                <div class="product-actions">
+                  <button class="buy-btn" type="button" data-buy="Samsung Galaxy S25 Ultra">Comprar</button>
+                  <button class="cart-btn" type="button" data-add="Samsung Galaxy S25 Ultra">Agregar al carrito</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-name="Google Pixel 9" data-price="2999900">
+            <div class="product-image">
+              <img src="https://es.t-mobile.com/sdcdn/dtmobile/content/dam/t-mobile/en-p/cell-phones/Google/Google-Pixel-9/Obsidian/Google-Pixel-9-Obsidian-thumbnail_v1.png" alt="Fotografía del Google Pixel 9" loading="lazy"
+                   onerror="this.onerror=null;this.src='https://placehold.co/500x500/102039/f4f7fb?text=Imagen+no+disponible';">
+            </div>
+            <div class="product-info">
+              <div class="product-meta">
+                <span class="discount">-14%</span>
+                <span class="stock">● Disponible</span>
+              </div>
+              <h3>Google Pixel 9</h3>
+              <small>Google · 128 GB · Cámara con IA</small>
+              <div class="product-bottom">
+                <div>
+                  <div class="price-line"><span class="old-price">$3.499.900</span></div>
+                  <span class="price">$2.999.900</span>
+                </div>
+                <div class="product-actions">
+                  <button class="buy-btn" type="button" data-buy="Google Pixel 9">Comprar</button>
+                  <button class="cart-btn" type="button" data-add="Google Pixel 9">Agregar al carrito</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-name="Motorola Edge 2025" data-price="2199900">
+            <div class="product-image">
+              <img src="https://es.t-mobile.com/sdscene7/is/image/Tmusprod/motorola-edge-2025_4x3:4x3?ts=1787277345033&fmt=png-alpha&qlt=85%2C0&resMode=sharp2&op_usm=1.75%2C0.3%2C2%2C0&dpr=off" alt="Fotografía del Motorola Edge 2025" loading="lazy"
+                   onerror="this.onerror=null;this.src='https://placehold.co/500x500/102039/f4f7fb?text=Imagen+no+disponible';">
+            </div>
+            <div class="product-info">
+              <div class="product-meta">
+                <span class="discount">-15%</span>
+                <span class="stock">● Disponible</span>
+              </div>
+              <h3>Motorola Edge 2025</h3>
+              <small>Motorola · 256 GB · Pantalla pOLED</small>
+              <div class="product-bottom">
+                <div>
+                  <div class="price-line"><span class="old-price">$2.599.900</span></div>
+                  <span class="price">$2.199.900</span>
+                </div>
+                <div class="product-actions">
+                  <button class="buy-btn" type="button" data-buy="Motorola Edge 2025">Comprar</button>
+                  <button class="cart-btn" type="button" data-add="Motorola Edge 2025">Agregar al carrito</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-name="Motorola Razr 2025" data-price="3499900">
+            <div class="product-image">
+              <img src="https://es.t-mobile.com/sdscene7/is/image/Tmusprod/Motorola-razr-2025-PANTONE-Gibraltar-Sea-frontimage_v1?fmt=png-alpha&qlt=85%2C0&resMode=sharp2&op_usm=1.75%2C0.3%2C2%2C0&dpr=off" alt="Fotografía del Motorola Razr 2025" loading="lazy"
+                   onerror="this.onerror=null;this.src='https://placehold.co/500x500/102039/f4f7fb?text=Imagen+no+disponible';">
+            </div>
+            <div class="product-info">
+              <div class="product-meta">
+                <span class="discount">-13%</span>
+                <span class="stock">● Disponible</span>
+              </div>
+              <h3>Motorola Razr 2025</h3>
+              <small>Motorola · Plegable · Pantalla externa</small>
+              <div class="product-bottom">
+                <div>
+                  <div class="price-line"><span class="old-price">$3.999.900</span></div>
+                  <span class="price">$3.499.900</span>
+                </div>
+                <div class="product-actions">
+                  <button class="buy-btn" type="button" data-buy="Motorola Razr 2025">Comprar</button>
+                  <button class="cart-btn" type="button" data-add="Motorola Razr 2025">Agregar al carrito</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-name="Motorola Razr+ 2025" data-price="3799900">
+            <div class="product-image">
+              <img src="https://cdn.tmobile.com/content/dam/t-mobile/en-p/cell-phones/Motorola/Motorola-razr-Plus-2025/PANTONE-Mocha-Mousse/Motorola-razr-Plus-2025-PANTONE-Mocha-Mousse-thumbnail.png" alt="Fotografía del Motorola Razr+ 2025" loading="lazy"
+                   onerror="this.onerror=null;this.src='https://placehold.co/500x500/102039/f4f7fb?text=Imagen+no+disponible';">
+            </div>
+            <div class="product-info">
+              <div class="product-meta">
+                <span class="discount">-12%</span>
+                <span class="stock">● Disponible</span>
+              </div>
+              <h3>Motorola Razr+ 2025</h3>
+              <small>Motorola · Plegable · PANTONE Mocha Mousse</small>
+              <div class="product-bottom">
+                <div>
+                  <div class="price-line"><span class="old-price">$4.299.900</span></div>
+                  <span class="price">$3.799.900</span>
+                </div>
+                <div class="product-actions">
+                  <button class="buy-btn" type="button" data-buy="Motorola Razr+ 2025">Comprar</button>
+                  <button class="cart-btn" type="button" data-add="Motorola Razr+ 2025">Agregar al carrito</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-name="Motorola Razr Ultra 2025" data-price="4799900">
+            <div class="product-image">
+              <img src="https://cdn.tmobile.com/content/dam/t-mobile/en-p/cell-phones/Motorola/Motorola-razr-ultra-2025/PANTONE-Cabaret/Motorola-razr-ultra-2025-PANTONE-Cabaret-thumbnail.png" alt="Fotografía del Motorola Razr Ultra 2025" loading="lazy"
+                   onerror="this.onerror=null;this.src='https://placehold.co/500x500/102039/f4f7fb?text=Imagen+no+disponible';">
+            </div>
+            <div class="product-info">
+              <div class="product-meta">
+                <span class="discount">-13%</span>
+                <span class="stock">● Disponible</span>
+              </div>
+              <h3>Motorola Razr Ultra 2025</h3>
+              <small>Motorola · Plegable premium · Pantalla externa</small>
+              <div class="product-bottom">
+                <div>
+                  <div class="price-line"><span class="old-price">$5.499.900</span></div>
+                  <span class="price">$4.799.900</span>
+                </div>
+                <div class="product-actions">
+                  <button class="buy-btn" type="button" data-buy="Motorola Razr Ultra 2025">Comprar</button>
+                  <button class="cart-btn" type="button" data-add="Motorola Razr Ultra 2025">Agregar al carrito</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-name="Samsung Galaxy S25 Edge" data-price="4399900">
+            <div class="product-image">
+              <img src="https://es.t-mobile.com/sdcdn/dtmobile/content/dam/t-mobile/en-p/cell-phones/samsung/Samsung-Galaxy-S25-Edge/Titanium-Jetblack/Samsung-Galaxy-S25-Edge-Titanium-Jetblack-thumbnail.png" alt="Fotografía del Samsung Galaxy S25 Edge" loading="lazy"
+                   onerror="this.onerror=null;this.src='https://placehold.co/500x500/102039/f4f7fb?text=Imagen+no+disponible';">
+            </div>
+            <div class="product-info">
+              <div class="product-meta">
+                <span class="discount">-12%</span>
+                <span class="stock">● Disponible</span>
+              </div>
+              <h3>Samsung Galaxy S25 Edge</h3>
+              <small>Samsung · 256 GB · Diseño ultradelgado</small>
+              <div class="product-bottom">
+                <div>
+                  <div class="price-line"><span class="old-price">$4.999.900</span></div>
+                  <span class="price">$4.399.900</span>
+                </div>
+                <div class="product-actions">
+                  <button class="buy-btn" type="button" data-buy="Samsung Galaxy S25 Edge">Comprar</button>
+                  <button class="cart-btn" type="button" data-add="Samsung Galaxy S25 Edge">Agregar al carrito</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container promo">
+        <div><div class="eyebrow">Oferta especial</div><h2>¡Ofertas que sí se sienten!</h2><p>Aprovecha descuentos de hasta el 20% en celulares seleccionados. Precios promocionales en pesos colombianos.</p></div>
+        <a class="btn" href="#productos">Ver ofertas</a>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="container">
+        <div class="contact-card">
+          <div><div class="eyebrow">¿Tienes preguntas?</div><h2 style="margin:5px 0 0">Hablemos de tecnología.</h2><p>Escríbenos para conocer más sobre nuestros productos.</p></div>
+          <a class="btn" href="mailto:contacto@novacell.example">Contactar</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span class="logo">NOVA<span>CELL</span></span>
+      <span>© 2026 NovaCell. Proyecto académico de tienda virtual. Fotografías de producto: catálogos oficiales de fabricantes y distribuidores.</span>
+    </div>
+  </footer>
+  </div>
+
+
+  <div class="returns-page" id="returnsPage" hidden>
+    <header class="rp-header">
+      <div class="rp-container rp-nav">
+        <a class="rp-logo" href="#" id="returnsLogo">NOVA<span>CELL</span></a>
+        <button class="rp-back" id="backToStore" type="button">← Volver a la tienda</button>
+      </div>
+    </header>
+    <main class="rp-container rp-main">
+      <div class="rp-hero">
+        <div class="rp-eyebrow">Atención posventa NovaCell</div>
+        <h1>Política y proceso de devoluciones</h1>
+        <p>Queremos que tengas claridad sobre qué hacer si necesitas devolver un celular, solicitar un cambio o informar que tu equipo llegó con algún inconveniente. Lee esta guía antes de enviar el producto.</p>
+        <div class="rp-notice"><strong>Importante:</strong> NovaCell es un proyecto académico de tienda virtual. Esta página muestra un procedimiento de ejemplo; antes de una venta real, la tienda debe confirmar sus datos, dirección de recepción, canales y condiciones comerciales. Esta guía no limita los derechos que reconoce la ley colombiana.</div>
+      </div>
+
+      <section class="rp-section">
+        <h2 class="rp-section-title">¿Cómo solicitar una devolución?</h2>
+        <div class="rp-steps">
+          <article class="rp-step"><h3>Comunícate con atención al cliente</h3><p>Escríbenos por el botón de WhatsApp de esta página. Indica que deseas iniciar una devolución y explica brevemente el motivo: retracto de compra, producto diferente al solicitado, daño al recibirlo o una falla de funcionamiento.</p></article>
+          <article class="rp-step"><h3>Ten a mano los datos de la compra</h3><p>Prepara el nombre de la persona que realizó el pedido, número de pedido si existe, fecha de compra y entrega, modelo del celular y comprobante de pago. Si no tienes número de pedido, informa el teléfono o correo usado al comprar.</p></article>
+          <article class="rp-step"><h3>Envía una explicación y evidencias</h3><p>Describe qué ocurrió y cuándo lo notaste. Si el celular llegó golpeado, incompleto o no corresponde al modelo pedido, adjunta fotografías claras del equipo, sus accesorios y el empaque. No publiques datos personales ni documentos en espacios públicos.</p></article>
+          <article class="rp-step"><h3>Espera las instrucciones de devolución</h3><p>El equipo de atención debe confirmar el procedimiento, la dirección autorizada y el medio de transporte. No envíes el celular a una dirección que no haya sido confirmada por un canal oficial de la tienda.</p></article>
+          <article class="rp-step"><h3>Prepara y entrega el paquete</h3><p>Apaga el equipo, retira la SIM y accesorios personales, y realiza una copia de seguridad de tus datos. Si corresponde, cierra sesión en tus cuentas y restaura el equipo siguiendo las indicaciones de soporte. Empaca el celular de forma segura junto con los elementos que correspondan al caso.</p></article>
+          <article class="rp-step"><h3>Conserva el comprobante de envío</h3><p>Guarda la guía, recibo o constancia de entrega y compártela con atención al cliente. Así podrás hacer seguimiento al paquete y demostrar que lo entregaste al transportador.</p></article>
+          <article class="rp-step"><h3>Recibe la respuesta y el resultado</h3><p>Cuando el producto sea recibido, la tienda debe informarte el resultado de la revisión y los pasos siguientes. Según el motivo y el derecho aplicable, podrá corresponder un reembolso, cambio, reparación o solución de garantía.</p></article>
+        </div>
+      </section>
+
+      <section class="rp-columns">
+        <div class="rp-card"><span class="rp-tag">Compra por internet</span><h2 class="rp-section-title">Derecho de retracto</h2><p>En Colombia, para las compras a distancia o por comercio electrónico en las que aplica el derecho de retracto, el consumidor cuenta con <strong>cinco (5) días hábiles</strong> desde la entrega del producto para comunicar que desea retractarse.</p><p>El producto debe devolverse por los mismos medios y en las condiciones en que se recibió. En general, los costos de transporte de la devolución están a cargo del consumidor. Cuando el retracto procede, el proveedor debe devolver el dinero pagado dentro de un máximo de <strong>treinta (30) días calendario</strong> desde que se ejerció el derecho, sin descuentos ni retenciones.</p></div>
+        <div class="rp-card"><span class="rp-tag">Cuando hay una falla</span><h2 class="rp-section-title">Garantía del producto</h2><p>Si el celular presenta una falla de calidad o funcionamiento, informa el problema y solicita atención por garantía. La garantía legal es diferente al retracto: no se debe confundir una falla del producto con un simple cambio de opinión.</p><p>La solución puede depender de la revisión y de las reglas de garantía aplicables. Conserva la factura o comprobante y describe la falla con claridad. No intentes reparar ni abrir el equipo antes de recibir instrucciones del servicio autorizado.</p></div>
+      </section>
+
+      <section class="rp-section">
+        <div class="rp-card"><h2 class="rp-section-title">Antes de empacar el celular</h2><ul><li>Haz una copia de seguridad de fotos, contactos y archivos importantes.</li><li>Retira la tarjeta SIM y cualquier tarjeta de memoria.</li><li>Desvincula tus cuentas personales y protege tus contraseñas.</li><li>Incluye los accesorios que te indiquen según el motivo de la devolución.</li><li>Protege la pantalla y el equipo con material de empaque adecuado.</li><li>Toma fotografías del estado del celular y del paquete antes de enviarlo.</li></ul></div>
+      </section>
+
+      <section class="rp-section">
+        <div class="rp-card rp-warning"><h2 class="rp-section-title">¿En qué casos puede no aplicar el retracto?</h2><p>La ley contempla excepciones, por ejemplo, ciertos bienes de uso personal, productos personalizados o bienes que por su naturaleza no puedan devolverse. La aplicación de una excepción depende del tipo de producto y de las circunstancias concretas. Que el celular haya sido abierto no significa automáticamente que desaparezcan todos los derechos del consumidor: consulta tu caso con la tienda.</p></div>
+      </section>
+
+      <section class="rp-section">
+        <div class="rp-card rp-contact"><div><h2 class="rp-section-title">¿Necesitas iniciar tu solicitud?</h2><p class="rp-muted">Escríbenos con el modelo del celular, fecha de entrega y motivo de la solicitud.</p></div><a class="rp-whatsapp" href="https://wa.me/573044729414?text=Hola%2C%20NovaCell.%20Quiero%20consultar%20el%20proceso%20de%20devoluci%C3%B3n%20de%20un%20celular." target="_blank" rel="noopener">Contactar por WhatsApp</a></div>
+      </section>
+      <p class="rp-muted">Información general basada en orientaciones de la Superintendencia de Industria y Comercio de Colombia. Los derechos pueden variar según el motivo de la solicitud y las condiciones legales aplicables. Consulta la información oficial de la <a href="https://www.sic.gov.co/" target="_blank" rel="noopener">SIC</a>.</p>
+    </main>
+    <footer class="rp-footer"><div class="rp-container">© 2026 NovaCell · Proyecto académico de tienda virtual.</div></footer>
+  </div>
+
+  <div class="detail-overlay" id="detailOverlay" aria-hidden="true">
+    <div class="detail-dialog" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <button class="detail-close" id="detailClose" type="button" aria-label="Cerrar detalles">×</button>
+      <div class="detail-grid">
+        <div>
+          <div class="detail-main-image"><img id="detailMainImage" src="" alt="Fotografía del Samsung Galaxy S25 Edge"></div>
+          <div class="detail-thumbs" id="detailThumbs"></div>
+        </div>
+        <div class="detail-copy">
+          <span class="eyebrow">Conoce más sobre este equipo</span>
+          <h2 id="detailTitle"></h2>
+          <div class="detail-price" id="detailPrice"></div>
+          <p class="detail-description" id="detailDescription"></p>
+          <ul class="detail-specs" id="detailSpecs"></ul>
+          <div class="detail-actions">
+            <button class="buy-btn" id="detailBuy" type="button">Comprar</button>
+            <button class="cart-btn" id="detailAdd" type="button">Agregar al carrito</button>
+          </div>
+          <p class="policy-note">Las características y condiciones de garantía/devolución deben confirmarse con NovaCell antes de realizar una compra real. Esta página es una demostración académica.</p>
+        </div>
+      </div></div>
+    </div>
+  
+    <div class="cart-panel" id="cartPanel" aria-hidden="true">
+      <div class="cart-box" role="dialog" aria-modal="true" aria-label="Carrito de compras">
+        <div class="cart-head"><h2>Tu carrito</h2><button class="cart-close" id="closeCart" aria-label="Cerrar carrito">×</button></div>
+        <div id="cartItems"><p class="empty-cart">Tu carrito está vacío. ¡Agrega un celular!</p></div>
+        <div class="cart-total"><span>Total</span><span id="cartTotal">$0</span></div>
+        <button class="btn" id="checkoutBtn" style="width:100%">Continuar compra</button>
+        <p style="color:var(--muted);font-size:.8rem">Al continuar, enviaremos tu pedido a NovaCell por WhatsApp para confirmar la compra.</p>
+      </div>
+    </div>
+  
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  
+    <script>
+  
+      const storeView = document.getElementById('storeView');
+      const returnsPage = document.getElementById('returnsPage');
+      function showReturnsPage() {
+        storeView.hidden = true;
+        returnsPage.hidden = false;
+        window.scrollTo({top:0, behavior:'instant'});
+        history.pushState({page:'returns'}, '', '#devoluciones');
+      }
+      function showStorePage() {
+        returnsPage.hidden = true;
+        storeView.hidden = false;
+        window.scrollTo({top:0, behavior:'instant'});
+        if (location.hash === '#devoluciones') history.replaceState({page:'store'}, '', location.pathname + location.search);
+      }
+      document.getElementById('openReturns').addEventListener('click', showReturnsPage);
+      document.getElementById('backToStore').addEventListener('click', showStorePage);
+      document.getElementById('returnsLogo').addEventListener('click', event => {
+        event.preventDefault();
+        showStorePage();
+      });
+      window.addEventListener('popstate', () => {
+        if (location.hash === '#devoluciones') {
+          storeView.hidden = true;
+          returnsPage.hidden = false;
+        } else {
+          returnsPage.hidden = true;
+          storeView.hidden = false;
+        }
+      });
+  
+      const cart = [];
+      const money = value => '$' + Number(value).toLocaleString('es-CO');
+      const panel = document.getElementById('cartPanel');
+      const toast = document.getElementById('toast');
+  
+      function notify(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(window.toastTimer);
+        window.toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+      }
+      function renderCart() {
+        const count = cart.reduce((sum, item) => sum + item.qty, 0);
+        document.getElementById('cartCount').textContent = count;
+        const items = document.getElementById('cartItems');
+        if (!cart.length) {
+          items.innerHTML = '<p class="empty-cart">Tu carrito está vacío. ¡Agrega un celular!</p>';
+        } else {
+          items.innerHTML = cart.map((item, index) => `
+            <div class="cart-item">
+              <div><strong>${item.name}</strong><br><small>${money(item.price)} · Cantidad: ${item.qty}</small></div>
+              <div><strong>${money(item.price * item.qty)}</strong><br><button type="button" data-remove="${index}" style="margin-top:6px;background:transparent;border:0;color:#ff8790;cursor:pointer">Quitar</button></div>
+            </div>`).join('');
+        }
+        document.getElementById('cartTotal').textContent = money(cart.reduce((sum, item) => sum + item.price * item.qty, 0));
+      }
+      function addToCart(name) {
+        const card = document.querySelector(`[data-name="${name}"]`);
+        const price = Number(card.dataset.price);
+        const existing = cart.find(item => item.name === name);
+        if (existing) existing.qty++;
+        else cart.push({name, price, qty:1});
+        renderCart();
+        notify(name + ' agregado al carrito');
+      }
+  
+      document.getElementById('openCart').addEventListener('click', () => { panel.classList.add('open'); panel.setAttribute('aria-hidden','false'); });
+      document.getElementById('closeCart').addEventListener('click', () => { panel.classList.remove('open'); panel.setAttribute('aria-hidden','true'); });
+      panel.addEventListener('click', event => { if (event.target === panel) panel.classList.remove('open'); });
+      document.addEventListener('click', event => {
+        const add = event.target.closest('[data-add]');
+        const buy = event.target.closest('[data-buy]');
+        const remove = event.target.closest('[data-remove]');
+        if (add) addToCart(add.dataset.add);
+        if (buy) { addToCart(buy.dataset.buy); panel.classList.add('open'); }
+        if (remove) { cart.splice(Number(remove.dataset.remove), 1); renderCart(); }
+      });
+      document.getElementById('checkoutBtn').addEventListener('click', () => {
+        if (!cart.length) {
+          notify('Primero agrega un celular al carrito');
+          return;
+        }
+  
+        const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  
+        const productsText = cart.map(item =>
+          `• ${item.name} | Cantidad: ${item.qty} | ${money(item.price * item.qty)}`
+        ).join('\n');
+  
+        const message =
+          `¡Hola, NovaCell! Quiero continuar con este pedido:\n\n` +
+          `${productsText}\n\n` +
+          `Total: ${money(total)}\n\n` +
+          `¿Me pueden ayudar con la compra?`;
+  
+        const whatsappUrl =
+          `https://wa.me/573044729414?text=${encodeURIComponent(message)}`;
+  
+        window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      });
+  
+      const detailCatalog = {
+        "Apple iPhone 16": {
+          description: "Un celular pensado para el uso diario, con un rendimiento fluido, una cámara versátil y un diseño elegante. Ideal para disfrutar de aplicaciones, fotografías, videos y entretenimiento.",
+          specs: ["Almacenamiento: 128 GB", "Cámara principal: sistema dual de 48 MP", "Pantalla: Super Retina XDR", "Sistema: iOS"],
+        },
+        "Apple iPhone 16 Pro": {
+          description: "Una opción de gama alta para quienes buscan un equipo potente, una experiencia visual de calidad y herramientas avanzadas para fotografía y video.",
+          specs: ["Almacenamiento: 128 GB", "Cámara: sistema profesional", "Pantalla: Super Retina XDR", "Sistema: iOS"],
+        },
+        "Apple iPhone 16 Plus": {
+          description: "Combina el rendimiento de la familia iPhone 16 con una pantalla amplia, ideal para ver contenido, jugar y disfrutar de tus aplicaciones favoritas.",
+          specs: ["Almacenamiento: 128 GB", "Pantalla: 6,7 pulgadas", "Cámara: sistema dual", "Sistema: iOS"],
+        },
+        "Samsung Galaxy S25": {
+          description: "Un smartphone compacto y potente, con pantalla de gran calidad, herramientas inteligentes y un sistema de cámaras preparado para el día a día.",
+          specs: ["Almacenamiento: 256 GB", "Memoria RAM: 12 GB", "Pantalla: Dynamic AMOLED 2X", "Funciones: Galaxy AI"],
+        },
+        "Samsung Galaxy S25+": {
+          description: "Disfruta de una pantalla amplia y un rendimiento de gama alta. Es una buena alternativa para productividad, entretenimiento y fotografía.",
+          specs: ["Almacenamiento: 256 GB", "Pantalla: Dynamic AMOLED 2X", "Procesador: gama alta", "Funciones: Galaxy AI"],
+        },
+        "Samsung Galaxy S25 Ultra": {
+          description: "El modelo más avanzado de esta selección Samsung, pensado para quienes quieren una pantalla grande, herramientas de productividad y fotografía versátil.",
+          specs: ["Almacenamiento: 256 GB", "Incluye compatibilidad con S Pen", "Sistema de cámaras avanzado", "Funciones: Galaxy AI"],
+        },
+        "Google Pixel 9": {
+          description: "Un celular que destaca por su experiencia Android, sus funciones inteligentes y una cámara diseñada para obtener fotografías muy buenas de forma sencilla.",
+          specs: ["Almacenamiento: 128 GB", "Cámara con funciones de IA", "Pantalla OLED", "Sistema: Android"],
+        },
+        "Motorola Edge 2025": {
+          description: "Una alternativa equilibrada con diseño moderno, pantalla pOLED y espacio suficiente para aplicaciones, fotos y contenido multimedia.",
+          specs: ["Almacenamiento: 256 GB", "Pantalla: pOLED", "Diseño delgado", "Sistema: Android"],
+        },
+        "Motorola Razr 2025": {
+          description: "Un teléfono plegable que combina un formato compacto con una pantalla externa práctica para consultar notificaciones y realizar tareas rápidas.",
+          specs: ["Diseño plegable", "Pantalla externa", "Cámaras para fotos y video", "Sistema: Android"],
+        },
+        "Motorola Razr+ 2025": {
+          description: "Un plegable con una pantalla externa amplia y un diseño distintivo. Ideal para quienes buscan una experiencia diferente y práctica.",
+          specs: ["Diseño plegable", "Pantalla externa amplia", "Acabado PANTONE Mocha Mousse", "Sistema: Android"],
+        },
+        "Motorola Razr Ultra 2025": {
+          description: "La alternativa plegable premium de Motorola en este catálogo, con un diseño llamativo y una experiencia pensada para quienes quieren tecnología y estilo.",
+          specs: ["Diseño plegable premium", "Pantalla externa", "Acabado PANTONE Cabaret", "Sistema: Android"],
+        },
+        "Samsung Galaxy S25 Edge": {
+          description: "Un smartphone de diseño ultradelgado que combina una apariencia elegante con una experiencia de gama alta para trabajar, crear contenido y entretenerte.",
+          specs: ["Almacenamiento: 256 GB", "Diseño ultradelgado", "Pantalla AMOLED", "Funciones: Galaxy AI"],
+        }
+      };
+  
+      const detailOverlay = document.getElementById('detailOverlay');
+      const detailMainImage = document.getElementById('detailMainImage');
+      let selectedDetailName = "";
+  
+      function openProductDetails(card) {
+        const name = card.dataset.name;
+        const image = card.querySelector('.product-image img');
+        const price = Number(card.dataset.price);
+        const info = detailCatalog[name] || {
+          description: "Conoce este equipo y consulta sus características con el equipo de NovaCell.",
+          specs: ["Consulta disponibilidad", "Consulta colores disponibles", "Consulta garantía"]
+        };
+  
+        selectedDetailName = name;
+        document.getElementById('detailTitle').textContent = name;
+        document.getElementById('detailPrice').textContent = money(price);
+        document.getElementById('detailDescription').textContent = info.description;
+        document.getElementById('detailSpecs').innerHTML = info.specs.map(spec => `<li>${spec}</li>`).join('');
+  
+        const imageUrl = image ? image.src : '';
+        detailMainImage.src = imageUrl;
+        detailMainImage.alt = name;
+        const thumbs = document.getElementById('detailThumbs');
+  
+        // Galería de tres vistas visuales construidas a partir de la fotografía disponible.
+        // Para mostrar ángulos oficiales distintos, cada modelo debe tener sus fotos adicionales.
+        const viewNames = ['Vista principal', 'Vista inclinada', 'Detalle'];
+        thumbs.innerHTML = viewNames.map((label, index) => `
+          <button class="detail-thumb ${index === 0 ? 'active' : ''}" type="button"
+            data-view="${index}" aria-label="${label}">
+            <img src="${imageUrl}" alt="">
+            <span>${label}</span>
+          </button>`).join('');
+  
+        const mainImageBox = document.querySelector('.detail-main-image');
+        mainImageBox.classList.remove('view-side', 'view-detail');
+        thumbs.querySelectorAll('.detail-thumb').forEach(button => {
+          button.addEventListener('click', () => {
+            const view = Number(button.dataset.view);
+            thumbs.querySelectorAll('.detail-thumb').forEach(item => item.classList.remove('active'));
+            button.classList.add('active');
+            mainImageBox.classList.toggle('view-side', view === 1);
+            mainImageBox.classList.toggle('view-detail', view === 2);
+          });
+        });
+  
+        detailOverlay.classList.add('open');
+        detailOverlay.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+  
+      function closeProductDetails() {
+        detailOverlay.classList.remove('open');
+        detailOverlay.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        detailMainImage.style.transform = 'scale(1)';
+        document.querySelector('.detail-main-image').classList.remove('view-side', 'view-detail');
+      }
+  
+      document.getElementById('detailClose').addEventListener('click', closeProductDetails);
+      detailOverlay.addEventListener('click', event => {
+        if (event.target === detailOverlay) closeProductDetails();
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          closeProductDetails();
+          panel.classList.remove('open');
+          panel.setAttribute('aria-hidden', 'true');
+        }
+      });
+  
+      document.querySelectorAll('.product').forEach(card => {
+        card.addEventListener('click', event => {
+          if (event.target.closest('button')) return;
+          openProductDetails(card);
+        });
+        const title = card.querySelector('h3');
+        if (title) title.title = 'Haz clic para ver detalles';
+      });
+  
+      document.getElementById('detailAdd').addEventListener('click', () => {
+        addToCart(selectedDetailName);
+        closeProductDetails();
+      });
+      document.getElementById('detailBuy').addEventListener('click', () => {
+        addToCart(selectedDetailName);
+        closeProductDetails();
+        panel.classList.add('open');
+        panel.setAttribute('aria-hidden', 'false');
+      });
+  
+      renderCart();
+    </script>
+  
+  </body>
+  </html>
